@@ -77,8 +77,22 @@ The API URL lives in `client/src/environments/environment.ts` for development an
 
 Open two browser windows (one normal, one private), create two accounts, and start a chat from one of them by searching for the other username. Messages should appear in both windows immediately, and reloading either window should keep the history.
 
-## Deployment
+## Live deployment
 
-The API and the static client are deployed on Render. The API reads its database URL and JWT secret from environment variables; nothing secret is committed here.
+- **Client:** https://whatsapp-chat-client.onrender.com
+- **API:** https://whatsapp-chat-7in4.onrender.com (health check at `/api/health`)
 
-_This section will list the live URL and a demo account once the deployment is verified._
+Both run on Render from this repo: the API as a Node web service (`server/` as the root directory, `npm install` then `npm start`) and the client as a static site (`client/` as the root directory, `npm install && npm run build`, publishing `dist/client/browser`). The database URL and JWT secret live in Render's environment variables, never in this repo.
+
+Both services are on Render's free plan, so the API sleeps after a period of inactivity and the first request after that takes about a minute to wake it.
+
+### Demo account
+
+Use these two accounts to try the chat, in two different browser windows:
+
+| Username | Password |
+| --- | --- |
+| demo_mona | ChatDemo123! |
+| demo_hazem | ChatDemo123! |
+
+Sign in as `demo_mona` in one window and `demo_hazem` in the other, then use "New chat" in one of them to find the other account and start talking.
